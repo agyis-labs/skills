@@ -1,0 +1,54 @@
+name: CI — Agent Skills Spec & Cross-Platform Matrix
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  spec-and-lint:
+    name: Spec Validation & POSIX Lint (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python for skills-ref
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install skills-ref, shellcheck, and dash
+        run: |
+          pip install --no-cache-dir "git+https://github.com/agentskills/agentskills.git#subdirectory=skills-ref"
+          sudo apt-get update
+          sudo apt-get install -y shellcheck dash
+
+      - name: Run full spec validation and static POSIX audit
+        env:
+          REQUIRE_SKILLS_REF: "1"
+          REQUIRE_SHELLCHECK: "1"
+        run: sh scripts/validate-all.sh --skip-tests
+
+  behavioral-matrix:
+    name: Behavioral Matrix (${{ matrix.os }})
+    needs: spec-and-lint
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository (preserve LF via .gitattributes)
+        uses: actions/checkout@v4
+
+      - name: Verify Git & shell environment
+        run: |
+          git --version
+          sh --version 2>&1 || true
+
+      - name: Run real-repo behavioral test matrix
+        run: sh tests/do-the-git-thing/run-tests.sh

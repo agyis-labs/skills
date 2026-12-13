@@ -1,0 +1,36 @@
+# Roblox Studio & Rojo
+*.rbxl.lock
+*.rbxlx.lock
+*.rbxl~
+*.rbxlx~
+*.rbxm.lock
+*.rbxmx.lock
+AutoSaves/
+sourcemap.json
+
+# Unity
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+MemoryCaptures/
+Recordings/
+*.unityproj
+*.pidb
+*.booproj
+*.opendb
+*.VC.db
+sysinfo.txt
+*.unitypackage
+ExportedObj/
+.consulo/
+
+# Godot
+.godot/
+.import/
+export_presets.cfg
+*.translation
+.mono/

@@ -1,0 +1,25 @@
+# Node.js & Web toolchains
+node_modules/
+.pnpm-store/
+.next/
+.nuxt/
+.output/
+.svelte-kit/
+.astro/
+.turbo/
+.vercel/
+.netlify/
+dist/
+build/
+out/
+coverage/
+.nyc_output/
+*.tsbuildinfo
+.eslintcache
+.stylelintcache
+.parcel-cache/
+.vite/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*

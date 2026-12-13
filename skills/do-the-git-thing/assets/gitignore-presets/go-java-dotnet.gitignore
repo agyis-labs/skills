@@ -1,0 +1,24 @@
+# Go
+*.test
+*.out
+coverage.out
+
+# Java / Maven / Gradle
+*.class
+*.jar
+*.war
+*.ear
+.gradle/
+.mvn/timing.properties
+
+# .NET / C#
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+*.nupkg
+*.snupkg

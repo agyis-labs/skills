@@ -1,0 +1,7 @@
+# OS metadata & local workspace state
+.directory
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.agents/
